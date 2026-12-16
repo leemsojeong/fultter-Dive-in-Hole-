@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_routes.dart';
-import 'theme.dart';
+import 'common/theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

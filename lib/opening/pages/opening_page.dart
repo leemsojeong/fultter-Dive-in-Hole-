@@ -2,17 +2,32 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-import '../app_routes.dart';
-import '../widgets/hole.dart';
-import '../widgets/menu_button.dart';
-import '../widgets/space_scaffold.dart';
+import '../../app_routes.dart';
+import '../../common/widgets/hole.dart';
+import '../../common/widgets/menu_button.dart';
+import '../../common/widgets/space_scaffold.dart';
+import '../controllers/opening_controller.dart';
 
-/// 1. 오프닝: 앱을 열면 처음 뜨는 화면. 홈 버튼 하나.
-class OpeningScreen extends StatelessWidget {
-  const OpeningScreen({super.key});
+/// 1. 오프닝(메인): 앱을 열면 처음 뜨는 화면. 홈 버튼 하나.
+class OpeningPage extends StatefulWidget {
+  const OpeningPage({super.key});
+
+  @override
+  State<OpeningPage> createState() => _OpeningPageState();
+}
+
+class _OpeningPageState extends State<OpeningPage> {
+  final _controller = OpeningController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final state = _controller.state;
     return SpaceScaffold(
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -29,14 +44,14 @@ class OpeningScreen extends StatelessWidget {
                 children: [
                   Hole(size: holeSize),
                   const SizedBox(height: 40),
-                  const ScreenTitle('Dive in Hole', fontSize: 40),
+                  ScreenTitle(state.title, fontSize: 40),
                   const SizedBox(height: 12),
-                  const FittedBox(
+                  FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
-                      '모두 삼키면 끝나는 구멍 레이스',
+                      state.subtitle,
                       maxLines: 1,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                         color: Colors.white70,

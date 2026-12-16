@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'screens/chat_screen.dart';
-import 'screens/home_screen.dart';
-import 'screens/opening_screen.dart';
-import 'screens/ranking_screen.dart';
-import 'screens/stage_screen.dart';
+import 'chat/pages/chat_page.dart';
+import 'home/pages/home_page.dart';
+import 'opening/pages/opening_page.dart';
+import 'ranking/pages/ranking_page.dart';
+import 'stage/pages/stage_page.dart';
 
 /// 화면 이름과 화면을 한곳에 모아 둔 목록(건물 안내도).
 ///
@@ -18,10 +18,10 @@ abstract final class AppRoutes {
   static const ranking = '/ranking';
 
   static Map<String, WidgetBuilder> get table => {
-    opening: (_) => const OpeningScreen(),
-    home: (_) => const HomeScreen(),
-    chat: (_) => const ChatScreen(),
-    stage: (_) => const StageScreen(),
-    ranking: (_) => const RankingScreen(),
+    opening: (_) => const OpeningPage(),
+    home: (_) => const HomePage(),
+    chat: (_) => const ChatPage(),
+    stage: (_) => const StagePage(),
+    ranking: (_) => const RankingPage(),
   };
 }

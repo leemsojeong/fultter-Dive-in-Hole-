@@ -1,27 +1,48 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../app_routes.dart';
-import '../ranking.dart';
-import '../theme.dart';
-import '../widgets/space_scaffold.dart';
+import '../../app_routes.dart';
+import '../../common/format.dart';
+import '../../common/theme.dart';
+import '../../common/widgets/space_scaffold.dart';
+import '../controllers/ranking_controller.dart';
+import '../models/ranking_model.dart';
+import '../services/ranking_service.dart';
 
 /// 5. 순위: 참여한 인원만큼 1등부터 마지막 등수까지 한 페이지에 보여 준다.
 ///
 /// 스테이지가 끝나면 내 기록(걸린 시간)을 들고 이 화면으로 온다.
-class RankingScreen extends StatelessWidget {
-  const RankingScreen({super.key, this.others = exampleParticipants});
+class RankingPage extends StatefulWidget {
+  const RankingPage({super.key, this.others = exampleParticipants});
 
   /// 나와 함께 순위에 오를 다른 참가자. 인원이 늘면 줄도 그만큼 늘어난다.
   final List<Participant> others;
 
   @override
-  Widget build(BuildContext context) {
-    final myTime = ModalRoute.of(context)?.settings.arguments as Duration?;
-    final entries = rankParticipants([
-      ...others,
-      if (myTime != null) Participant(name: '나', time: myTime, isMe: true),
-    ]);
+  State<RankingPage> createState() => _RankingPageState();
+}
 
+class _RankingPageState extends State<RankingPage> {
+  RankingController? _controller;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // 스테이지가 넘겨준 내 기록을 꺼낸다.
+    _controller ??= RankingController(
+      myTime: ModalRoute.of(context)?.settings.arguments as Duration?,
+      others: widget.others,
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final entries = _controller!.state.entries;
     return SpaceScaffold(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(24, 16, 24, 12),

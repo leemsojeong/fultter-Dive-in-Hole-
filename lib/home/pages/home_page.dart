@@ -1,6 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app_routes.dart';
+import '../../common/widgets/hole.dart';
+import '../../common/widgets/menu_button.dart';
+import '../../common/widgets/space_scaffold.dart';
 import '../controllers/home_controller.dart';
 
+/// 2. 홈: 게임 시작 버튼과 채팅 버튼.
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -9,13 +15,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  late final HomeController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = HomeController()..initialize();
-  }
+  final _controller = HomeController();
 
   @override
   void dispose() {
@@ -25,34 +25,33 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Home'),
-      ),
-      body: Center(
-        child: ListenableBuilder(
-          listenable: _controller,
-          builder: (context, _) {
-            if (_controller.isLoading) {
-              return const CircularProgressIndicator();
-            }
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(_controller.state.title),
-                const SizedBox(height: 8),
-                Text(
-                  '${_controller.state.count}',
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-              ],
-            );
-          },
+    final state = _controller.state;
+    return SpaceScaffold(
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Hole(size: 96),
+              const SizedBox(height: 24),
+              ScreenTitle(state.title),
+              const SizedBox(height: 48),
+              MenuButton(
+                label: state.startLabel,
+                onPressed: () =>
+                    Navigator.of(context).pushNamed(AppRoutes.stage),
+              ),
+              const SizedBox(height: 16),
+              MenuButton(
+                label: state.chatLabel,
+                primary: false,
+                onPressed: () =>
+                    Navigator.of(context).pushNamed(AppRoutes.chat),
+              ),
+            ],
+          ),
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _controller.incrementCount,
-        child: const Icon(Icons.add),
       ),
     );
   }

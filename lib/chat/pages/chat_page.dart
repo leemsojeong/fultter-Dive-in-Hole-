@@ -1,6 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app_routes.dart';
+import '../../common/widgets/menu_button.dart';
+import '../../common/widgets/space_scaffold.dart';
 import '../controllers/chat_controller.dart';
 
+/// 3. 채팅: 지금은 빈 페이지. 제목과 홈으로 돌아가는 버튼만 있다.
 class ChatPage extends StatefulWidget {
   const ChatPage({super.key});
 
@@ -9,13 +14,7 @@ class ChatPage extends StatefulWidget {
 }
 
 class _ChatPageState extends State<ChatPage> {
-  late final ChatController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = ChatController()..initialize();
-  }
+  final _controller = ChatController();
 
   @override
   void dispose() {
@@ -25,34 +24,31 @@ class _ChatPageState extends State<ChatPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Chat'),
-      ),
-      body: Center(
-        child: ListenableBuilder(
-          listenable: _controller,
-          builder: (context, _) {
-            if (_controller.isLoading) {
-              return const CircularProgressIndicator();
-            }
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(_controller.state.title),
-                const SizedBox(height: 8),
-                Text(
-                  '${_controller.state.count}',
-                  style: Theme.of(context).textTheme.headlineMedium,
+    final state = _controller.state;
+    return SpaceScaffold(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 16, 24, 16),
+        child: Column(
+          children: [
+            ScreenTitle(state.title),
+            Expanded(
+              child: Center(
+                child: Text(
+                  state.emptyMessage,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 16, color: Colors.white54),
                 ),
-              ],
-            );
-          },
+              ),
+            ),
+            MenuButton(
+              label: '홈으로',
+              primary: false,
+              onPressed: () =>
+                  Navigator.of(context)
+                      .popUntil(ModalRoute.withName(AppRoutes.home)),
+            ),
+          ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _controller.incrementCount,
-        child: const Icon(Icons.add),
       ),
     );
   }

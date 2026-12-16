@@ -9,17 +9,19 @@
                홈 ──채팅──▶ 채팅 ──홈으로──▶ 홈
 ```
 
-| 화면 | 파일 | 하는 일 |
+| 화면 | 폴더 | 하는 일 |
 |---|---|---|
-| 오프닝 | `lib/screens/opening_screen.dart` | 앱을 열면 처음 뜨는 화면. 홈 버튼 |
-| 홈 | `lib/screens/home_screen.dart` | 게임 시작, 채팅 버튼 |
-| 채팅 | `lib/screens/chat_screen.dart` | 지금은 빈 페이지 |
-| 스테이지 | `lib/screens/stage_screen.dart` | 손가락으로 구멍을 끌어 물건을 모두 흡수 |
-| 순위 | `lib/screens/ranking_screen.dart` | 걸린 시간이 짧은 순으로 1등부터 마지막 등수까지 |
+| 오프닝 | `lib/opening/` | 앱을 열면 처음 뜨는 화면. 홈 버튼 |
+| 홈 | `lib/home/` | 게임 시작, 채팅 버튼 |
+| 채팅 | `lib/chat/` | 지금은 빈 페이지 |
+| 스테이지 | `lib/stage/` | 손가락으로 구멍을 끌어 물건을 모두 흡수 |
+| 순위 | `lib/ranking/` | 걸린 시간이 짧은 순으로 1등부터 마지막 등수까지 |
 
 ![화면 5개 미리보기](docs/images/game-flow-preview.png)
 
-화면 이름과 연결은 `lib/app_routes.dart` 한 곳에 모여 있다. 스테이지를 늘리려면 화면 파일을 만들고 이 목록에 한 줄을 추가한다.
+화면마다 폴더 안에 `models`(데이터), `services`(규칙), `controllers`(상태 관리), `pages`(화면 그림) 네 폴더를 둔다(MVC). 여러 화면이 같이 쓰는 색·배경·버튼은 `lib/common/`에 있다.
+
+화면 이름과 연결은 `lib/app_routes.dart` 한 곳에 모여 있다. 스테이지를 늘리려면 화면 폴더를 만들고 이 목록에 한 줄을 추가한다.
 
 - Flutter 3.50.3 (Dart 3.14.3) 이상
 - 결정 기록: [docs/decisions.md](docs/decisions.md)
