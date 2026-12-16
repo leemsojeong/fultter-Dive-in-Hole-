@@ -1,0 +1,44 @@
+import 'package:flutter/foundation.dart';
+import '../models/{{snake_name}}_model.dart';
+import '../services/{{snake_name}}_service.dart';
+
+class {{PascalName}}Controller extends ChangeNotifier {
+  final {{PascalName}}Service _service;
+
+  {{PascalName}}Controller({{{PascalName}}Service? service})
+      : _service = service ?? {{PascalName}}Service();
+
+  {{PascalName}}Model _state = const {{PascalName}}Model();
+  bool _isLoading = false;
+  bool _disposed = false;
+
+  {{PascalName}}Model get state => _state;
+  bool get isLoading => _isLoading;
+
+  Future<void> initialize() async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final data = await _service.fetchInitialData();
+      // 불러오는 동안 화면이 닫혔으면 상태를 바꾸지 않는다.
+      if (!_disposed) _state = data;
+    } finally {
+      if (!_disposed) {
+        _isLoading = false;
+        notifyListeners();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+
+  void incrementCount() {
+    _state = _service.increment(_state);
+    notifyListeners();
+  }
+}
