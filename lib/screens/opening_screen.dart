@@ -1,0 +1,63 @@
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../app_routes.dart';
+import '../widgets/hole.dart';
+import '../widgets/menu_button.dart';
+import '../widgets/space_scaffold.dart';
+
+/// 1. 오프닝: 앱을 열면 처음 뜨는 화면. 홈 버튼 하나.
+class OpeningScreen extends StatelessWidget {
+  const OpeningScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SpaceScaffold(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // 구멍 크기는 화면 너비의 60%, 높이의 35% 중 작은 값.
+          final holeSize = math.min(
+            constraints.maxWidth * 0.6,
+            constraints.maxHeight * 0.35,
+          );
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Hole(size: holeSize),
+                  const SizedBox(height: 40),
+                  const ScreenTitle('Dive in Hole', fontSize: 40),
+                  const SizedBox(height: 12),
+                  const FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '모두 삼키면 끝나는 구멍 레이스',
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white70,
+                        letterSpacing: 1,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 48),
+                  MenuButton(
+                    label: '홈',
+                    // 오프닝은 한 번만 보면 되므로 홈으로 갈아 끼운다.
+                    onPressed: () =>
+                        Navigator.of(context)
+                            .pushReplacementNamed(AppRoutes.home),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

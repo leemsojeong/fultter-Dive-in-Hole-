@@ -1,6 +1,25 @@
 # 다이브 인 홀 (Dive in Hole)
 
-구멍이 물건을 삼키며 커지는 캐주얼 게임. 지금은 아이폰 15 프로에 맞춘 헬로 월드 시작 화면까지 있다.
+구멍이 물건을 삼키며 커지는 캐주얼 게임. 난이도 없이 유저끼리 누가 더 빨리 다 삼키는지 겨룬다.
+
+## 화면 동선
+
+```
+오프닝 ──홈──▶ 홈 ──게임 시작──▶ 스테이지 ──(모두 흡수하면 자동)──▶ 순위 ──홈으로──▶ 홈
+               홈 ──채팅──▶ 채팅 ──홈으로──▶ 홈
+```
+
+| 화면 | 파일 | 하는 일 |
+|---|---|---|
+| 오프닝 | `lib/screens/opening_screen.dart` | 앱을 열면 처음 뜨는 화면. 홈 버튼 |
+| 홈 | `lib/screens/home_screen.dart` | 게임 시작, 채팅 버튼 |
+| 채팅 | `lib/screens/chat_screen.dart` | 지금은 빈 페이지 |
+| 스테이지 | `lib/screens/stage_screen.dart` | 손가락으로 구멍을 끌어 물건을 모두 흡수 |
+| 순위 | `lib/screens/ranking_screen.dart` | 걸린 시간이 짧은 순으로 1등부터 마지막 등수까지 |
+
+![화면 5개 미리보기](docs/images/game-flow-preview.png)
+
+화면 이름과 연결은 `lib/app_routes.dart` 한 곳에 모여 있다. 스테이지를 늘리려면 화면 파일을 만들고 이 목록에 한 줄을 추가한다.
 
 - Flutter 3.50.3 (Dart 3.14.3) 이상
 - 결정 기록: [docs/decisions.md](docs/decisions.md)
@@ -59,5 +78,5 @@ flutter run --release -d <아이폰 ID>   # 케이블을 뽑아도 홈 화면에
 
 ```bash
 flutter analyze
-flutter test     # 아이폰 15 프로 크기(393×852pt, 안전 영역 포함)에서 화면을 검사한다
+flutter test     # 아이폰 15 프로 크기에서 화면 모양, 버튼 이동, 자동 전환, 순위 정렬을 검사한다
 ```
